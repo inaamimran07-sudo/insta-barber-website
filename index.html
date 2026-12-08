@@ -215,6 +215,10 @@ body.ready .hero .copy>:nth-child(2){transition-delay:.08s}body.ready .hero .cop
 blockquote cite .stars{font-size:13px}
 .scores .score{flex:1 1 140px}
 @media(max-width:600px){.score b{font-size:72px}}
+.ig{border-top:1px solid var(--line);background:radial-gradient(ellipse at 85% 50%,rgba(224,164,74,.16),transparent 60%),var(--panel)}
+.igw{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.igw h2{text-transform:none;margin-top:6px}
+.igw p{margin:10px 0 0;color:var(--soft);max-width:46ch}
 .scores{flex:1 1 300px;display:flex;gap:40px;flex-wrap:wrap}
 </style>
 </head>
@@ -333,6 +337,13 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 </div>
 </section>
 
+<section class="ig" aria-label="Instagram">
+<div class="wrap igw">
+<div><div class="label">Follow the shop</div><h2>@instabarber.uk</h2><p>Fresh fades, beard work and the latest from the chair, posted on Instagram.</p></div>
+<div class="row"><a class="btn" id="igBtn" href="#">Follow on Instagram</a><a class="ghost" id="fbBtn" href="#">Facebook</a></div>
+</div>
+</section>
+
 <div class="cta">
 <div class="wrap">
 <h2>Due a fresh cut?</h2>
@@ -426,6 +437,7 @@ $('#yr').textContent = new Date().getFullYear();
 const ext = (el, url) => { el.href = url; el.target = '_blank'; el.rel = 'noopener'; el.hidden = false; };
 if (SHOP.instagram) ext($('#nig'), SHOP.instagram);
 if (SHOP.facebook) ext($('#nfb'), SHOP.facebook);
+ext($('#igBtn'), SHOP.instagram); ext($('#fbBtn'), SHOP.facebook);
 const q = encodeURIComponent(SHOP.mapSearch);
 $('#mapf').src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed';
 for (const a of document.querySelectorAll('.dirLink')) { a.href = 'https://www.google.com/maps/search/?api=1&query=' + q; a.target = '_blank'; a.rel = 'noopener'; }
