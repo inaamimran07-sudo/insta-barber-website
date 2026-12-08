@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insta Barber, Redditch</title>
-<meta name="claude:search" content="The website for Insta Barber, a barber shop on Alcester Street, Redditch. Neon welcome sign, services with real prices, a service and price menu that links to Booksy for booking, reviews, opening hours and a map. Black with warm amber branding.">
+<meta name="claude:search" content="The website for Insta Barber, a barber shop on Alcester Street, Redditch. Neon welcome sign, services with real prices, an embedded Booksy booking widget, rotating customer reviews, reviews, opening hours and a map. Black with warm amber branding.">
 <meta name="description" content="Insta Barber, 9 Alcester Street, Redditch B98 8AE. Fades, haircuts, beard styling, hot towel shaves and facials. Book on Booksy or call 07861 265050.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,6 +201,23 @@ body.ready .hero .copy>:nth-child(2){transition-delay:.08s}body.ready .hero .cop
 .perk small{color:var(--mute);font-size:13px}
 .lcard{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
 .pole img{object-position:50% 50%}
+.bkw{background:#fff;border-radius:20px;overflow:hidden;min-height:200px;border:1px solid var(--line)}
+.bkw iframe{display:block;width:100%!important;min-height:660px;border:0}
+.bkalt{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:20px;color:var(--mute);font-size:16px}
+.quotes{flex:999 1 420px;display:flex;flex-direction:column;gap:22px}
+.qwin{min-height:220px;display:flex;align-items:center}
+.q{animation:qin .5s ease;font-size:clamp(22px,2.6vw,32px)}
+@keyframes qin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qnav{display:flex;align-items:center;gap:14px;padding-left:28px}
+.qb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;color:var(--ink);font-size:24px;line-height:1}
+.qb:hover{border-color:var(--blue)}
+.qdots{display:flex;gap:4px}
+.qd{width:28px;height:44px;border:0;background:transparent;padding:0;position:relative}
+.qd::after{content:"";position:absolute;left:8px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.qd[aria-current=true]::after{background:var(--blue)}
+blockquote cite .stars{font-size:13px}
+.scores .score{flex:1 1 140px}
+@media(max-width:600px){.score b{font-size:72px}}
 .scores{flex:1 1 300px;display:flex;gap:40px;flex-wrap:wrap}
 </style>
 </head>
@@ -269,22 +286,13 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 <section id="book">
 <div class="wrap">
 <div class="head">
-<h2>Services and prices</h2>
-<p>Prices from the shop's Booksy page. Choose a service, then book your day, time and barber on Booksy.</p>
+<h2>Book your appointment</h2>
+<p>Choose your service, barber, day and time below. Bookings go straight into the shop's Booksy diary.</p>
 </div>
-<div class="book">
-<div class="steps">
-<div class="step"><div class="label" id="l1">Service</div><div class="cats" id="cats" role="group" aria-label="Service type"></div><div class="list" id="svcs" role="group" aria-labelledby="l1"></div></div>
+<div class="bkw" id="bkw">
+<script src="https://booksy.com/widget/code.js?id=44689&amp;country=gb&amp;lang=en&amp;mode=inline"></script>
 </div>
-<aside aria-live="polite">
-<div class="label" style="color:var(--mute)">Your choice</div>
-<p class="sum" id="sum"></p>
-<div class="tot"><span>Price</span><span id="price"></span></div>
-<a class="btn" data-book href="#">Book on Booksy</a>
-<p class="note">Booksy shows live times for every barber and confirms your booking.</p>
-<a class="ghost" data-c="phoneLink" href="#">Or call <span data-c="phone"></span></a>
-</aside>
-</div>
+<div class="bkalt"><span>Prefer the full Booksy page, or rather talk to someone?</span><div class="row"><a class="ghost" data-book href="#">Open Booksy</a><a class="ghost" data-c="phoneLink" href="#">Call <span data-c="phone"></span></a></div></div>
 </div>
 </section>
 
@@ -294,7 +302,10 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 <div class="score"><b>4.9<small> / 5</small></b><div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div><p>409 reviews on Google</p></div>
 <div class="score"><b>4.9<small> / 5</small></b><div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div><p>1,376 reviews on Booksy</p></div>
 </div>
-<blockquote>"Very professional, clean and barbers were all very friendly."<cite>Google review</cite></blockquote>
+<div class="quotes" aria-roledescription="carousel" aria-label="Customer reviews">
+<div class="qwin" id="qwin" aria-live="polite"></div>
+<div class="qnav"><button type="button" class="qb" id="qprev" aria-label="Previous review">‹</button><div class="qdots" id="qdots"></div><button type="button" class="qb" id="qnext" aria-label="Next review">›</button></div>
+</div>
 </div>
 </section>
 
@@ -337,7 +348,7 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 {
 /* =====================================================
    EDIT THE SHOP DETAILS HERE. Everything on the page updates.
-   Sources (checked 8 Dec 2026): Booksy listing (address, prices), Instagram (bio links the Booksy page),
+   Sources (checked 8 Dec 2026): Booksy listing (address, booking widget), Instagram (bio links the Booksy page),
    Google Maps listing (hours, phone, 409 reviews), Redditch BID directory (email).
    ===================================================== */
 const SHOP = {
@@ -359,30 +370,16 @@ const SHOP = {
   booksyUrl: 'https://booksy.com/en-gb/44689_insta-barber-uk_barber_1339960_redditch',
   // Opening hours, Sunday first. null = closed. 24h 'HH:MM'.
   hours: [['10:00','16:00'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','19:00'], ['09:30','19:00'], ['08:30','17:00']],
-  services: [
-    { cat: 'Haircuts', name: 'Haircut', mins: 30, price: '£19' },
-    { cat: 'Haircuts', name: 'Scissor cut', mins: 30, price: '£19' },
-    { cat: 'Haircuts', name: 'Skin / bald fade', mins: 30, price: '£21' },
-    { cat: 'Haircuts', name: 'Re-style haircut', mins: 40, price: '£24' },
-    { cat: 'Haircuts', name: 'Any number all over', mins: 15, price: '£14' },
-    { cat: 'Haircuts', name: 'Haircut and beard styling', mins: 45, price: '£29' },
-    { cat: 'Haircuts', name: 'Skin / bald fade and beard styling', mins: 50, price: '£29' },
-    { cat: 'Haircuts', name: 'Haircut or fade and beard styling, hot towel', mins: 50, price: '£32' },
-    { cat: 'Haircuts', name: 'Full service: haircut, beard shape-up, hot towel, ear wax', mins: 55, price: '£40' },
-    { cat: 'Beard and shave', name: 'Beard styling', mins: 20, price: '£14' },
-    { cat: 'Beard and shave', name: 'Beard styling, hot towel', mins: 25, price: '£17' },
-    { cat: 'Beard and shave', name: 'Hot towel wet shave', mins: 20, price: '£16' },
-    { cat: 'Beard and shave', name: 'Head shave', mins: 20, price: '£14' },
-    { cat: 'Beard and shave', name: 'Beard shave or styling and head shave', mins: 40, price: '£25' },
-    { cat: 'Kids and pensioners', name: 'Kids 2 to 11', mins: 20, price: '£14' },
-    { cat: 'Kids and pensioners', name: 'Kids skin fade 2 to 11', mins: 30, price: '£16' },
-    { cat: 'Kids and pensioners', name: 'Boys 12 to 15', mins: 30, price: '£16' },
-    { cat: 'Kids and pensioners', name: 'Boys skin fade 12 to 15', mins: 30, price: '£18' },
-    { cat: 'Kids and pensioners', name: 'Pensioners', mins: 20, price: '£14' },
-    { cat: 'Treatments', name: 'Facial spa', mins: 40, price: '£32' },
-    { cat: 'Treatments', name: 'Head massage and hot towel', mins: 25, price: '£15' }
-  ]
-};
+  // Real Google reviews of the shop, quoted word for word (some shortened). Checked 8 Dec 2026.
+  reviews: [
+    { name: 'Delanie T.', source: 'Google', text: 'Took my teen boys for a hair cut. They were very happy with their new styles. Very professional, clean and barbers were all very friendly. Highly recommended!' },
+    { name: 'Joe N.', source: 'Google', text: 'Had my haircut and facial hair sorted by Sam, An absolute gentleman and clearly a master of his trade. Great atmosphere, Would definitely recommend coming here!' },
+    { name: 'Michael J.', source: 'Google', text: 'Had a taper fade done by Polina – really clean work, sharp lines and blended properly. Proper attention to detail.' },
+    { name: 'Mansoor K.', source: 'Google', text: 'Moto does a wonderful job. Doesn’t rush. Highly recommended.' },
+    { name: 'Shaun G.', source: 'Google', text: 'Best Barbers in town. These Guys are Extremely Welcoming and do a fantastic job.' },
+    { name: 'Lloyd B.', source: 'Google', text: 'Brilliant Barbers! Billy made us feel welcome and provided a great service!' },
+    { name: 'Jay L.', source: 'Google', text: 'Amazing customer service & great haircut. Polina was super friendly & made me feel comfortable & welcomed. 10/10' }
+  ]};
 /* ===================================================== */
 
 const $ = s => document.querySelector(s);
@@ -427,25 +424,20 @@ else { let n = 1; while (n < 7 && !SHOP.hours[(todayIdx + n) % 7]) n++; const nh
 $('#openTxt').textContent = openTxt;
 if (!isOpen) $('#dot').classList.add('shut');
 
-// services menu
-const cats = [...new Set(SHOP.services.map(s => s.cat))];
-const st = { cat: cats[0], svc: 0 };
-function render() {
-  $('#cats').innerHTML = cats.map(c => '<button type="button" class="opt" data-k="cat" data-v="' + esc(c) + '" aria-pressed="' + (st.cat === c) + '">' + esc(c) + '</button>').join('');
-  $('#svcs').innerHTML = SHOP.services.map((s, i) => s.cat !== st.cat ? '' :
-    '<button type="button" class="opt svc" data-k="svc" data-i="' + i + '" aria-pressed="' + (st.svc === i) + '"><span><b>' + esc(s.name) + '</b><small>' + esc(s.mins) + ' min</small></span><span class="pr">' + esc(s.price || '') + '</span></button>').join('');
-  $('#sum').textContent = SHOP.services[st.svc].name;
-  $('#price').textContent = SHOP.services[st.svc].price;
-}
-document.querySelector('.steps').addEventListener('click', e => {
-  const b = e.target.closest('button.opt'); if (!b) return;
-  if (b.dataset.k === 'cat') { st.cat = b.dataset.v; st.svc = SHOP.services.findIndex(s => s.cat === st.cat); }
-  else st.svc = Number(b.dataset.i);
-  render();
-  const sel = b.dataset.k === 'cat' ? '[data-k="cat"][data-v="' + CSS.escape(b.dataset.v) + '"]' : '[data-k="svc"][data-i="' + b.dataset.i + '"]';
-  const again = document.querySelector(sel); if (again) again.focus();
-});
-render();
+// reviews rotator
+const qwin = $('#qwin'), qdots = $('#qdots'); let qi = 0, qt;
+qdots.innerHTML = SHOP.reviews.map((r, i) => '<button type="button" class="qd" data-i="' + i + '" aria-label="Review ' + (i + 1) + ' of ' + SHOP.reviews.length + '"></button>').join('');
+const showQ = i => { qi = (i + SHOP.reviews.length) % SHOP.reviews.length; const r = SHOP.reviews[qi];
+  qwin.innerHTML = '<blockquote class="q">"' + esc(r.text) + '"<cite><span class="stars" aria-hidden="true">★★★★★</span> ' + esc(r.name) + ', ' + esc(r.source) + '</cite></blockquote>';
+  qdots.querySelectorAll('.qd').forEach((d, k) => d.setAttribute('aria-current', k === qi)); };
+const auto = () => { clearInterval(qt); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) qt = setInterval(() => showQ(qi + 1), 7000); };
+$('#qprev').addEventListener('click', () => { showQ(qi - 1); auto(); });
+$('#qnext').addEventListener('click', () => { showQ(qi + 1); auto(); });
+qdots.addEventListener('click', e => { const d = e.target.closest('.qd'); if (d) { showQ(Number(d.dataset.i)); auto(); } });
+const qbox = document.querySelector('.quotes');
+qbox.addEventListener('mouseenter', () => clearInterval(qt)); qbox.addEventListener('mouseleave', auto);
+qbox.addEventListener('focusin', () => clearInterval(qt));
+showQ(0); auto();
 
 // neon intro
 const intro = document.getElementById('intro');
