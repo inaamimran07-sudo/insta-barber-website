@@ -175,9 +175,9 @@ footer .script{font-size:26px;color:var(--blue)}
 /* neon intro */
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#1E1408 0%,#040507 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;cursor:pointer;transition:opacity .8s ease,visibility .8s}
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.neon{margin:0;font:400 clamp(64px,15vw,190px)/1 'Kaushan Script',cursive;color:#FFF6EA;animation:flick 1.9s steps(1,end) forwards}
+#neon{white-space:nowrap}.neon{margin:0;font:400 clamp(44px,11.5vw,150px)/1.1 'Kaushan Script',cursive;color:#FFF6EA;animation:flick 1.9s steps(1,end) forwards}
 .neon .ch{--c:#E0A44A;-webkit-text-stroke:1.5px var(--c);text-shadow:0 0 4px #fff,0 0 10px var(--c),0 0 24px var(--c),0 0 52px var(--c),0 0 96px var(--c)}
-.neon-sub{font:400 clamp(20px,3.4vw,34px)/1 Anton,sans-serif;letter-spacing:.5em;padding-left:.5em;color:#FFF1DE;text-shadow:0 0 8px var(--n2),0 0 20px var(--n2);opacity:0;animation:fadeup .7s 1.9s ease forwards}
+.neon-sub{text-transform:uppercase;font:400 clamp(20px,3.4vw,34px)/1 Anton,sans-serif;letter-spacing:.5em;padding-left:.5em;color:#FFF1DE;text-shadow:0 0 8px var(--n2),0 0 20px var(--n2);opacity:0;animation:fadeup .7s 1.9s ease forwards}
 .neon-open{margin-top:8px;font:400 clamp(16px,2.2vw,22px)/1 Anton,sans-serif;letter-spacing:.3em;padding:6px 12px 6px 16px;border:2px solid var(--n3);border-radius:8px;color:#ffe9eb;box-shadow:0 0 10px var(--n3),inset 0 0 10px var(--n3);text-shadow:0 0 8px var(--n3);opacity:0;animation:fadeup .4s 2.2s forwards,buzz 3s 2.6s infinite}
 @keyframes flick{0%{opacity:.08;text-shadow:none}6%{opacity:1}9%{opacity:.1;text-shadow:none}14%{opacity:1}17%{opacity:.25;text-shadow:none}30%{opacity:1}33%{opacity:.4}36%,100%{opacity:1}}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -199,14 +199,16 @@ body.ready .hero .copy>:nth-child(2){transition-delay:.08s}body.ready .hero .cop
 .perk b{font:700 26px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .perk span{color:var(--soft);font-size:16px}
 .perk small{color:var(--mute);font-size:13px}
+.lcard{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+.pole img{object-position:50% 50%}
 .scores{flex:1 1 300px;display:flex;gap:40px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 
 <div id="intro" role="dialog" aria-label="Welcome to Insta Barber">
-<div class="neon" id="neon">Insta</div>
-<div class="neon-sub">BARBER</div>
+<div class="neon" id="neon">Insta Barber</div>
+<div class="neon-sub" data-c="city">REDDITCH</div>
 <div class="neon-open" aria-hidden="true">OPEN</div>
 </div>
 <script>
@@ -328,6 +330,7 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 <div class="card"><span data-c="address1"></span><a class="dirLink" href="#">Open in Google Maps →</a></div>
 </div>
 <div class="info">
+<img class="lcard" src="logo-card.jpg" alt="Insta Barber card with the shop logo, phone 07861 265050 and address 9 Alcester St, Redditch B98 8AE" width="640" height="427" loading="lazy">
 <h2>Find us</h2>
 <div class="it"><span class="label">Address</span><span><span data-c="address1"></span><br><span data-c="address2"></span></span></div>
 <div class="it"><span class="label">Phone</span><a data-c="phoneLink" href="#"><span data-c="phone"></span></a></div>
@@ -358,7 +361,7 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 {
 /* =====================================================
    EDIT THE SHOP DETAILS HERE. Everything on the page updates.
-   Sources (checked 8 Dec 2026): Booksy listing (address, prices, socials),
+   Sources (checked 8 Dec 2026): Booksy listing (address, prices), Instagram (bio links the Booksy page),
    Google Maps listing (hours, phone, 409 reviews), Redditch BID directory (email).
    ===================================================== */
 const SHOP = {
@@ -374,9 +377,9 @@ const SHOP = {
   mapSearch: 'Insta Barber, 9 Alcester St, Redditch B98 8AE',
   intro: true,
   neonColours: ['#E0A44A', '#F3C98A', '#FFF1DE'],
-  heroPhoto: '',                       // e.g. 'shopfront.jpg' once the shop supplies a photo
+  heroPhoto: 'shopfront.jpg',          // photo supplied by the shop
   instagram: 'https://www.instagram.com/instabarber.uk/',
-  facebook: 'https://www.facebook.com/instabarberuk/',
+  facebook: 'https://www.facebook.com/p/Insta-barbers-uk-100085099358023/',  // page lists 07861 265050 and the shop email
   booksyUrl: 'https://booksy.com/en-gb/44689_insta-barber-uk_barber_1339960_redditch',
   // Opening hours, Sunday first. null = closed. 24h 'HH:MM'.
   hours: [['10:00','16:00'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','19:00'], ['09:30','19:00'], ['08:30','17:00']],
@@ -518,7 +521,7 @@ if (intro && intro.isConnected) {
   if (!SHOP.intro) { intro.remove(); document.body.classList.add('ready'); }
   else {
     const pal = SHOP.neonColours; let k = 0;
-    $('#neon').innerHTML = [...SHOP.name.split(/\s+/)[0]].map(ch => '<span class="ch" style="--c:' + esc(pal[k++ % 3]) + '">' + esc(ch) + '</span>').join('');
+    $('#neon').innerHTML = [...SHOP.name].map(ch => '<span class="ch" style="--c:' + esc(pal[k++ % 3]) + '">' + esc(ch) + '</span>').join('');
     intro.addEventListener('click', reveal);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') reveal(); }, { once: true });
     setTimeout(reveal, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1200 : 3200);
