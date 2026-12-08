@@ -220,6 +220,19 @@ blockquote cite .stars{font-size:13px}
 .igw h2{text-transform:none;margin-top:6px}
 .igw p{margin:10px 0 0;color:var(--soft);max-width:46ch}
 .scores{flex:1 1 300px;display:flex;gap:40px;flex-wrap:wrap}
+/* mobile polish */
+.mob{transition:transform .3s ease,opacity .3s;transform:translateY(140%);opacity:0}.mob.show{transform:none;opacity:1}
+@media(max-width:600px){
+.strip .wrap{justify-content:center;gap:6px 18px;font-size:19px;padding-block:16px}
+.strip i{display:none}
+.days{grid-template-columns:repeat(4,minmax(0,1fr))}
+.info .it a,.map .card a{display:inline-flex;align-items:center;min-height:44px}
+.map .card{padding:10px 16px}
+.hero{padding-block:36px 44px}
+.hero h1{font-size:clamp(44px,13vw,60px)}
+section{padding-block:56px}
+.head{margin-bottom:28px}
+}
 </style>
 </head>
 <body>
@@ -516,6 +529,10 @@ if (intro && intro.isConnected) {
   }
 } else document.body.classList.add('ready');
 }
+
+// show the bottom call/book bar once the hero buttons are off screen
+{ const mob = document.querySelector('.mob'), hr = document.querySelector('.hero .row');
+  if (mob && hr && 'IntersectionObserver' in window) { const mobIO = new IntersectionObserver(([e]) => mob.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)); mobIO.observe(hr); } else if (mob) mob.classList.add('show'); }
 </script>
 </body>
 </html>
