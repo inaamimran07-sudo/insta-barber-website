@@ -359,7 +359,7 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 /* =====================================================
    EDIT THE SHOP DETAILS HERE. Everything on the page updates.
    Sources (checked 8 Dec 2026): Booksy listing (address, prices, socials),
-   Redditch BID directory (phone, email, hours), Google Maps (ratings).
+   Google Maps listing (hours, phone, 409 reviews), Redditch BID directory (email).
    ===================================================== */
 const SHOP = {
   name: 'Insta Barber',
@@ -379,7 +379,7 @@ const SHOP = {
   facebook: 'https://www.facebook.com/instabarberuk/',
   booksyUrl: 'https://booksy.com/en-gb/44689_insta-barber-uk_barber_1339960_redditch',
   // Opening hours, Sunday first. null = closed. 24h 'HH:MM'.
-  hours: [['10:00','16:00'], ['09:30','18:00'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','19:00'], ['09:30','19:00'], ['08:30','17:00']],
+  hours: [['10:00','16:00'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','19:00'], ['09:30','19:00'], ['08:30','17:00']],
   slotMinutes: 30,
   services: [
     { cat: 'Haircuts', name: 'Haircut', mins: 30, price: '£19' },
