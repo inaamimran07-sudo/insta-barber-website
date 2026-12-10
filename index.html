@@ -323,7 +323,7 @@ try{if(sessionStorage.getItem('instaIntro')){document.getElementById('intro').re
 <div class="wrap rgrid">
 <div class="scores">
 <div class="score"><b>4.9<small> / 5</small></b><div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div><p>409 reviews on Google</p></div>
-<div class="score"><b>4.9<small> / 5</small></b><div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div><p>1,376 reviews on Booksy</p></div>
+<div class="score"><b>4.9<small> / 5</small></b><div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div><p>1,300+ reviews on Booksy</p></div>
 </div>
 <div class="quotes" aria-roledescription="carousel" aria-label="Customer reviews">
 <div class="qwin" id="qwin" aria-live="polite"></div>
@@ -400,28 +400,29 @@ const SHOP = {
   booksyUrl: 'https://booksy.com/en-gb/44689_insta-barber-uk_barber_1339960_redditch',
   // Opening hours, Sunday first. null = closed. 24h 'HH:MM'.
   hours: [['10:00','16:00'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','18:30'], ['09:30','19:00'], ['09:30','19:00'], ['08:30','17:00']],
+  // Exactly as listed on the shop's Booksy page, same names, order, prices and durations. Checked 10 Dec 2026.
   services: [
-    { cat: 'Haircuts', name: 'Haircut', mins: 30, price: '£19' },
-    { cat: 'Haircuts', name: 'Scissor cut', mins: 30, price: '£19' },
-    { cat: 'Haircuts', name: 'Skin / bald fade', mins: 30, price: '£21' },
-    { cat: 'Haircuts', name: 'Re-style haircut', mins: 40, price: '£24' },
-    { cat: 'Haircuts', name: 'Any number all over', mins: 15, price: '£14' },
-    { cat: 'Haircuts', name: 'Haircut and beard styling', mins: 45, price: '£29' },
-    { cat: 'Haircuts', name: 'Skin / bald fade and beard styling', mins: 50, price: '£29' },
-    { cat: 'Haircuts', name: 'Haircut or fade and beard styling, hot towel', mins: 50, price: '£32' },
-    { cat: 'Haircuts', name: 'Full service: haircut, beard shape-up, hot towel, ear wax', mins: 55, price: '£40' },
-    { cat: 'Beard and shave', name: 'Beard styling', mins: 20, price: '£14' },
-    { cat: 'Beard and shave', name: 'Beard styling, hot towel', mins: 25, price: '£17' },
-    { cat: 'Beard and shave', name: 'Hot towel wet shave', mins: 20, price: '£16' },
-    { cat: 'Beard and shave', name: 'Head shave', mins: 20, price: '£14' },
-    { cat: 'Beard and shave', name: 'Beard shave or styling and head shave', mins: 40, price: '£25' },
-    { cat: 'Kids and pensioners', name: 'Kids 2 to 11', mins: 20, price: '£14' },
-    { cat: 'Kids and pensioners', name: 'Kids skin fade 2 to 11', mins: 30, price: '£16' },
-    { cat: 'Kids and pensioners', name: 'Boys 12 to 15', mins: 30, price: '£16' },
-    { cat: 'Kids and pensioners', name: 'Boys skin fade 12 to 15', mins: 30, price: '£18' },
-    { cat: 'Kids and pensioners', name: 'Pensioners', mins: 20, price: '£14' },
-    { cat: 'Treatments', name: 'Facial spa', mins: 40, price: '£32' },
-    { cat: 'Treatments', name: 'Head massage and hot towel', mins: 25, price: '£15' }
+    { cat: '', name: 'Haircut', mins: 30, price: '£19.00' },
+    { cat: '', name: 'Skin/Bold Fade', mins: 30, price: '£21.00' },
+    { cat: '', name: 'Scissor Cut', mins: 30, price: '£19.00' },
+    { cat: '', name: 'Any Number All Over', mins: 15, price: '£14.00' },
+    { cat: '', name: 'Beard Styling', mins: 20, price: '£14.00' },
+    { cat: '', name: 'Beard Styling (Hot Towel)', mins: 25, price: '£17.00' },
+    { cat: '', name: 'Hot Towel Wet Shave', mins: 20, price: '£16.00' },
+    { cat: '', name: 'Head Shave', mins: 20, price: '£14.00' },
+    { cat: '', name: 'Haircut And Beard Styling', mins: 45, price: '£29.00' },
+    { cat: '', name: 'Skin Bold Fade And Beard Styling', mins: 50, price: '£29.00' },
+    { cat: '', name: 'Haircut/skin/bold and Beard Styling (Hot Towel)', mins: 50, price: '£32.00' },
+    { cat: '', name: "Pensioner's", mins: 20, price: '£14.00' },
+    { cat: '', name: 'kids 2yrs - 11yrs', mins: 20, price: '£14.00' },
+    { cat: '', name: 'Boys 12yrs - 15yrs', mins: 30, price: '£16.00' },
+    { cat: '', name: 'Kids Skin Fads 2yrs-11yrs', mins: 30, price: '£16.00' },
+    { cat: '', name: 'Boys 12yrs - 15yrs Skin Fade', mins: 30, price: '£18.00' },
+    { cat: '', name: 'Re-Style Haircut', mins: 40, price: '£24.00' },
+    { cat: '', name: 'Full service', mins: 55, price: '£40.00' },
+    { cat: '', name: 'Beard Shave or Styling and Head Shave', mins: 40, price: '£25.00' },
+    { cat: '', name: 'Facial Spa', mins: 40, price: '£32.00' },
+    { cat: '', name: 'Head massage and Hot Towel', mins: 25, price: '£15.00' }
   ],
   // Real Google reviews of the shop, quoted word for word (some shortened). Checked 8 Dec 2026.
   reviews: [
@@ -482,6 +483,7 @@ if (!isOpen) $('#dot').classList.add('shut');
 const cats = [...new Set(SHOP.services.map(s => s.cat))];
 const st = { cat: cats[0], svc: 0 };
 function render() {
+  $('#cats').hidden = cats.length < 2;
   $('#cats').innerHTML = cats.map(c => '<button type="button" class="opt" data-k="cat" data-v="' + esc(c) + '" aria-pressed="' + (st.cat === c) + '">' + esc(c) + '</button>').join('');
   $('#svcs').innerHTML = SHOP.services.map((s, i) => s.cat !== st.cat ? '' :
     '<button type="button" class="opt svc" data-k="svc" data-i="' + i + '" aria-pressed="' + (st.svc === i) + '"><span><b>' + esc(s.name) + '</b><small>' + esc(s.mins) + ' min</small></span><span class="pr">' + esc(s.price || '') + '</span></button>').join('');
